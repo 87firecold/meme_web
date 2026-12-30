@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>meme_web</title>
@@ -27,11 +28,13 @@
                 <img class="ph" src="photo/images (1).jpg" alt="">
                 <h3>帽子給我好嗎</h3>
                 <p>算是偏台灣特色的迷因，來自於海綿寶寶的台配版，台配把派大星那種「自以為優雅、實則油膩又欠揍」的語氣配得非常傳神也十分洗腦導致其變成了迷因。</p>
+                <button class="sound-btn" data-sound="audio/派大星-帽子給我好嗎.mp3">播放音效</button>
             </div>
             <div class="cad">
                 <img class="phoioi" src="photo/oia-uia.gif" alt="">
                 <h3>oiiaoiia</h3>
                 <p>網路上著名的洗腦迷因，內容是一隻貓跟著「O-I-I-A-I-O-I-I-A-I」合成音效的節奏旋轉，十分的無理頭但洗腦且瘋傳於網路中導致其變成了迷因。</p>
+                <button class="sound-btn" data-sound="audio/oiiaoiia-cat.mp3">播放音效</button>
             </div>
             <div class="cad">
                 <img class="ph" src="photo/images (4).jfif" alt="">
@@ -40,5 +43,32 @@
             </div>
         </div>
     </main>
+    <img class="happy" src="photo/75891c9e3072e050c7d2a4f16088a821.gif" data-sound="audio/happy-cat-meme.mp3" alt="">
+    <div id="happy-text">Happy! Happy! Happy!</div>
+    <script>
+        $(document).ready(function(){
+        let currentAudio = null; 
+        let textTimer = null;
+        $('.sound-btn,.happy').click(function(){
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            let soundFile = $(this).data('sound');
+            currentAudio = new Audio(soundFile);
+            currentAudio.play();
+        
+        if ($(this).hasClass('happy')) {
+            const $text = $('#happy-text');
+            $text.addClass('show');
+
+            clearTimeout(textTimer);
+            textTimer = setTimeout(function(){
+                $text.removeClass('show');
+            }, 2000);
+        }
+    });
+})
+    </script>
 </body>
 </html>
